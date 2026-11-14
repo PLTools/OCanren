@@ -44,10 +44,10 @@ type 'a ilogic
 
 module Reifier : sig
   (** Reifier from type ['a] into type ['b] is an ['a -> 'b] function
-     dipped into the {!Env.t} monad. We will see how it plays later.
+      submerged into the {!Env.t} monad. We will see how it plays later.
 
-     Perhaps, it is possible to not expose the reifier type and make it itself
-     a monad or something else that composes nicely, but we haven't figured out yet.
+      Perhaps, it is possible to not to expose the reifier type and make it itself
+      a monad or something else that composes nicely, but we haven't figured it out yet.
     *)
 
   (** @canonical OCanren.Reifier.t *)
@@ -55,11 +55,11 @@ module Reifier : sig
 
   (** A few predefined reifiers from which other reifiers will be composed *)
 
-  (* this one transforms implicit logic value into regular logic value. *)
+  (* This one transforms implicit logic value into regular logic value. *)
   val reify : ('a ilogic, 'a logic) t
 
   (** This one projects implicit logic into the underlying type,
-    raising exception {!Not_a_value} if it finds a variable.
+      raising exception {!Not_a_value} if it finds a variable.
   *)
   val prj_exn : ('a ilogic, 'a) t
 
@@ -68,16 +68,15 @@ module Reifier : sig
    *)
   val prj : (int -> 'a) -> ('a ilogic, 'a) t
 
-  (* Interesting part --- we can apply a reifier to a value dipped into `State.t` comonad *)
+  (* Interesting part --- we can apply a reifier to a value submerged into `State.t` comonad *)
   (* val apply : ('a, 'b) t -> 'a State.t -> 'b *)
 
   (** Composition of two reifiers. *)
   val compose : ('a, 'b) t -> ('b, 'c) t -> ('a, 'c) t
 
   (** Reifier is a profunctor. Below are two combinators
-    to compose reifiers with regular functions
+      to compose reifiers with regular functions
    *)
-
   val fmap : ('b -> 'c) -> ('a, 'b) t -> ('a, 'c) t
 
   val fcomap : ('a -> 'b) -> ('b, 'c) t -> ('a, 'c) t

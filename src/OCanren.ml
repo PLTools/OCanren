@@ -36,6 +36,7 @@ module Std =
     (** Logic optional values *)
     module Option  = Option
     module Bool    = Bool
+    module String  = String
 
     (** Logic Peano natural numbers *)
     module Nat     = Nat
