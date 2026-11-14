@@ -44,9 +44,9 @@ let logic = {
       method show fa : _ logic -> _ =
         let rec loop ?(is_head=false): ('a, 'a logic) t -> string = function
           | Cons (h, (Var _ as tl)) ->
-              String.concat "" [if is_head then "" else "; "; fa h; " | "; loop_logic tl]
+              Stdlib.String.concat "" [if is_head then "" else "; "; fa h; " | "; loop_logic tl]
           | Cons (h, Value tl) ->
-              String.concat "" [if is_head then "" else "; "; fa h; loop tl]
+              Stdlib.String.concat "" [if is_head then "" else "; "; fa h; loop tl]
           | Nil -> ""
         and loop_whole x = "[" ^ loop ~is_head:true x ^ "]"
         and loop_logic = function

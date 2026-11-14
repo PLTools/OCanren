@@ -388,10 +388,10 @@ EXTEND
             return <:expr< OCanren.Std.nat $n$ >>
         | c=CHAR ->
             let s = <:expr< $chr:c$ >> in
-            return <:expr< OCanren.inj (OCanren.lift $s$) >>
+            return <:expr< OCanren.inj (OCanren.inj $s$) >>
         | s=STRING ->
             let s = <:expr< $str:s$ >> in
-            return <:expr< OCanren.inj (OCanren.lift $s$) >>
+            return <:expr< OCanren.inj (OCanren.inj $s$) >>
         | "true"   -> return <:expr< OCanren.Std.Bool.truo >>
         | "false"  -> return <:expr< OCanren.Std.Bool.falso >>
         | "_" ->

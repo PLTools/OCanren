@@ -19,6 +19,7 @@
   Disequality
   Option
   Bool
+  String
   Nat
   Pair
   Triple
@@ -45,6 +46,7 @@
     Subst
     Option
     Bool
+    String
     Nat
     Pair
     List
