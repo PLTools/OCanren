@@ -129,7 +129,19 @@ end
 
 let reify = Reifier.reify
 let prj_exn = Reifier.prj_exn
-(* let prj = Reifier.prj *)
+
+let prj_exn_typ typ =
+  let open Env.Monad in
+  Reifier.fix (fun self -> prj_exn <..> chain typ)
+
+let reify_typ typ =
+  let open Env.Monad in
+  Reifier.fix
+    (fun self ->
+      reify <..>
+        (chain
+           (Reifier.zed
+              (Reifier.rework ~fv:typ)))) 
 
 class type ['a] reified = object
   method is_open : bool
@@ -142,16 +154,3 @@ let make_rr : Env.t -> 'a ilogic -> 'a reified  = fun env x ->
     method reify : 'b . ('a ilogic, 'b) Reifier.t -> 'b = fun reifier ->
       Reifier.apply reifier (env, x)
   end
-
-(* let prj x = let rr = make_rr (Env.empty ()) x in rr#prj *)
-
-(* let rec reify env x =
-  match Env.var env x with
-  | Some v -> let i, cs = Term.Var.reify (reify env) v in Var (i, cs)
-  | None   -> Value (Obj.magic x)
-
-let rec prjc of_int env x =
-  match Env.var env x with
-  | Some v -> let i, cs = Term.Var.reify (prjc of_int env) v in of_int i cs
-  | None   -> Obj.magic x
- *)

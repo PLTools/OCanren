@@ -107,10 +107,19 @@ val (!!) : 'a -> 'a ilogic
  *)
 val prj_exn : ('a ilogic, 'a) Reifier.t
 
-(* val prj : (int -> 'a) -> ('a ilogic, 'a) Reifier.t *)
-
 (** A default shallow reifier. An alias of {!Reifier.reify}. *)
 val reify : ('a ilogic, 'a logic) Reifier.t
+
+(** A type-specific projection function. Takes a functor over environment's
+    reader monad, returns the projector. Raises exception [Not_a_value]
+    if projected value contains free variables.
+ *)
+val prj_exn_typ : ('a Env.m -> 'b Env.m) -> Env.t -> 'a ilogic -> 'b
+
+(** A type-specific reifier. Takes a functor over environment's
+    reader monad, returns the reifier.
+ *)
+val reify_typ : ('a Env.m -> 'b Env.m) -> Env.t -> 'a ilogic -> 'b logic
 
 (** The exception is raised when we try to extract a regular term from the answer with some free variables. *)
 exception Not_a_value
